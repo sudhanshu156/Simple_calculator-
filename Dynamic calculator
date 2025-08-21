@@ -1,0 +1,81 @@
+const display = document.getElementById('display');
+const buttonsContainer = document.getElementById('buttons');
+
+let currentNumber = '';
+let previousNumber = '';
+let operator = '';
+
+const buttons = [
+    { value: 'C', type: 'clear' },
+    { value: 'DEL', type: 'delete' },
+    { value: '=', type: 'equals' },
+    { value: '/', type: 'operator' },
+    { value: '7', type: 'number' },
+    { value: '8', type: 'number' },
+    { value: '9', type: 'number' },
+    { value: '*', type: 'operator' },
+    { value: '4', type: 'number' },
+    { value: '5', type: 'number' },
+    { value: '6', type: 'number' },
+    { value: '-', type: 'operator' },
+    { value: '1', type: 'number' },
+    { value: '2', type: 'number' },
+    { value: '3', type: 'number' },
+    { value: '+', type: 'operator' },
+    { value: '0', type: 'number' },
+    { value: '.', type: 'number' },
+];
+
+buttons.forEach(button => {
+    const buttonElement = document.createElement('button');
+    buttonElement.textContent = button.value;
+    buttonElement.value = button.value;
+
+    if (button.type === 'operator') {
+        buttonElement.classList.add('operator');
+    }
+
+    buttonElement.addEventListener('click', () => {
+        if (button.type === 'number') {
+            currentNumber += button.value;
+            display.value = currentNumber;
+        } else if (button.type === 'operator') {
+            previousNumber = currentNumber;
+            currentNumber = '';
+            operator = button.value;
+        } else if (button.type === 'equals') {
+            const result = calculate(previousNumber, currentNumber, operator);
+            display.value = result;
+            currentNumber = result.toString();
+            previousNumber = '';
+            operator = '';
+        } else if (button.type === 'clear') {
+            currentNumber = '';
+            previousNumber = '';
+            operator = '';
+            display.value = '';
+        } else if (button.type === 'delete') {
+            currentNumber = currentNumber.slice(0, -1);
+            display.value = currentNumber;
+        }
+    });
+
+    buttonsContainer.appendChild(buttonElement);
+});
+
+function calculate(previousNumber, currentNumber, operator) {
+    const num1 = parseFloat(previousNumber);
+    const num2 = parseFloat(currentNumber);
+
+    switch (operator) {
+        case '+':
+            return num1 + num2;
+        case '-':
+            return num1 - num2;
+        case '*':
+            return num1 * num2;
+        case '/':
+            if (num2 === 0) {
+                return 'Error';
+            }
+            return num1
