@@ -1,0 +1,54 @@
+const display = document.getElementById('display');
+const buttons = document.querySelectorAll('button');
+
+let currentNumber = '';
+let previousNumber = '';
+let operator = '';
+
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        if (button.classList.contains('number')) {
+            currentNumber += button.value;
+            display.value = currentNumber;
+        } else if (button.classList.contains('operator')) {
+            previousNumber = currentNumber;
+            currentNumber = '';
+            operator = button.value;
+        } else if (button.id === 'equals') {
+            const result = calculate(previousNumber, currentNumber, operator);
+            display.value = result;
+            currentNumber = result.toString();
+            previousNumber = '';
+            operator = '';
+        } else if (button.id === 'clear') {
+            currentNumber = '';
+            previousNumber = '';
+            operator = '';
+            display.value = '';
+        } else if (button.id === 'delete') {
+            currentNumber = currentNumber.slice(0, -1);
+            display.value = currentNumber;
+        }
+    });
+});
+
+function calculate(previousNumber, currentNumber, operator) {
+    const num1 = parseFloat(previousNumber);
+    const num2 = parseFloat(currentNumber);
+
+    switch (operator) {
+        case '+':
+            return num1 + num2;
+        case '-':
+            return num1 - num2;
+        case '*':
+            return num1 * num2;
+        case '/':
+            if (num2 === 0) {
+                return 'Error';
+            }
+            return num1 / num2;
+        default:
+            return '';
+    }
+}
